@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A friendly, independent guide to choosing an AI platform based on what you actually want to do.">
+  <title>AI Platform Chooser — Find the right AI for you</title>
+  <link rel="icon" href="./assets/phil-choi-site-icon.png">
+  <link rel="apple-touch-icon" href="./assets/phil-choi-site-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("ai-chooser-theme");
+        const theme = saved === "light" || saved === "dark"
+          ? saved
+          : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    })();
+  </script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><img src="./assets/phil-choi-site-icon.png" alt=""></span>
+        AI Platform Chooser
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">☾</span><b>Dark</b>
+        </button>
+        <a class="back-link" href="https://philchoi.com/ai-literacy/">AI Literacy ↗</a>
+      </div>
+    </header>
+
+    <div id="app" aria-live="polite"></div>
+
+    <section class="method">
+      <details>
+        <summary>How these recommendations work</summary>
+        <div>
+          <p>We compare your priorities with a maintained capability matrix covering native features, integrations, practical limitations and free-plan access. Specialist tools receive extra weight only when their specialty matches your main goal.</p>
+          <p><strong>Current research notes:</strong> NotebookLM was renamed Gemini Notebook in July 2026; we keep the familiar name here. Consumer Copilot Deep Research was retired on 18 August 2026. Recommendations are guidance, not a benchmark ranking.</p>
+          <div class="source-links">
+            <a href="https://openai.com/chatgpt/pricing/">OpenAI</a>
+            <a href="https://www.anthropic.com/news">Anthropic</a>
+            <a href="https://support.google.com/gemini/">Google Gemini</a>
+            <a href="https://support.google.com/notebooklm/">NotebookLM</a>
+            <a href="https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/features">Microsoft</a>
+            <a href="https://www.perplexity.ai/help-center/">Perplexity</a>
+            <a href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech">ElevenLabs</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <span>Recommendations last reviewed: August 2026</span>
+      <span>Independent guidance · No paid placements</span>
+    </footer>
+  </main>
+</body>
+</html>
